@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hug Day — Rajni ❤️ Pranshul</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  height:100vh;
+  overflow:hidden;
+  color:#fff;
+}
+.scene{
+  position:absolute;
+  inset:0;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:24px;
+}
+.scene.active{
+  display:flex;
+  animation:slowfade 2.2s ease;
+}
+@keyframes slowfade{
+  from{opacity:0;transform:scale(1.08)}
+  to{opacity:1;transform:scale(1)}
+}
+.card{
+  max-width:400px;
+  background:rgba(0,0,0,0.55);
+  border-radius:32px;
+  padding:32px;
+  backdrop-filter:blur(20px);
+  box-shadow:0 70px 140px rgba(0,0,0,0.9);
+}
+h1,h2{margin:10px 0}
+p{font-size:15.5px;line-height:2}
+button{
+  margin-top:26px;
+  padding:15px 36px;
+  border:none;
+  border-radius:35px;
+  background:#fff;
+  color:#cfa24d;
+  font-size:15px;
+  cursor:pointer;
+}
+.signature{
+  margin-top:22px;
+  font-weight:bold;
+  font-size:16px;
+}
+.glow{
+  position:absolute;
+  width:8px;height:8px;
+  border-radius:50%;
+  background:#ffd6a5;
+  animation:rise 12s linear infinite;
+}
+@keyframes rise{
+  from{transform:translateY(0);opacity:1}
+  to{transform:translateY(-170vh);opacity:0}
+}
+.bg1{background:radial-gradient(circle,#0f2027,#203a43,#2c5364)}
+.bg2{background:linear-gradient(135deg,#141e30,#243b55)}
+.bg3{background:linear-gradient(135deg,#41295a,#2F0743)}
+.bg4{background:linear-gradient(135deg,#232526,#414345)}
+.bg5{background:linear-gradient(135deg,#3a1c71,#d76d77,#ffaf7b)}
+.bg6{background:linear-gradient(135deg,#000428,#004e92)}
+.bg7{background:linear-gradient(135deg,#1f1c2c,#928dab)}
+.bg8{background:radial-gradient(circle,#000,#000)}
+.bg9{background:linear-gradient(135deg,#232526,#000)}
+</style>
+</head>
+
+<body>
+
+<div class="scene active bg1">
+<div class="card">
+<h1>Hug Day 🤍</h1>
+<p>
+Close your eyes for a moment…<br>
+Imagine my arms around you.
+</p>
+<button onclick="next()">Feel It</button>
+</div>
+</div>
+
+<div class="scene bg2">
+<div class="card">
+<h2>Do you know what a hug is?</h2>
+<p>
+It’s not arms touching.<br>
+It’s hearts finding peace.
+</p>
+<button onclick="next()">Next</button>
+</div>
+</div>
+
+<div class="scene bg3">
+<div class="card">
+<h2>Some days…</h2>
+<p>
+Words feel heavy.<br>
+Silence feels loud.<br><br>
+That’s when a hug speaks the most.
+</p>
+<button onclick="next()">Continue</button>
+</div>
+</div>
+
+<div class="scene bg4">
+<div class="card">
+<h2>Rajni ❤️</h2>
+<p>
+If I could pull you close right now,<br>
+I wouldn’t say anything.<br><br>
+I’d just let you breathe…<br>
+and feel safe.
+</p>
+<button onclick="next()">More</button>
+</div>
+</div>
+
+<div class="scene bg5">
+<div class="card">
+<h2>This hug is gentle 🤍</h2>
+<p>
+It holds your fears quietly,<br>
+your tiredness softly,<br>
+and your heart carefully.
+</p>
+<button onclick="next()">Deeper</button>
+</div>
+</div>
+
+<div class="scene bg6">
+<div class="card">
+<h2>Stay here…</h2>
+<p>
+No fixing.<br>
+No questions.<br>
+No rush.<br><br>
+Just you and me… holding.
+</p>
+<button onclick="next()">Don’t move</button>
+</div>
+</div>
+
+<div class="scene bg7">
+<div class="card">
+<h2>This is my promise hug</h2>
+<p>
+I will always be your safe place.<br>
+No matter how far…<br>
+or how quiet life becomes.
+</p>
+<button onclick="next()">Almost</button>
+</div>
+</div>
+
+<div class="scene bg8">
+<div class="card">
+<h2>Now don’t tap…</h2>
+<p>
+Just imagine my arms tighter…<br>
+my heartbeat calmer…<br>
+my love deeper.
+</p>
+</div>
+</div>
+
+<div class="scene bg9">
+<div class="card">
+<h2>Happy Hug Day 🫂</h2>
+<p>
+This hug doesn’t end here.<br>
+It stays with you… always.
+</p>
+<div class="signature">
+Forever holding you,<br>
+Pranshul Kashyap ❤️
+</div>
+</div>
+</div>
+
+<script>
+let i=0;
+const scenes=document.querySelectorAll('.scene');
+function next(){
+  scenes[i].classList.remove('active');
+  i++;
+  if(i<scenes.length){scenes[i].classList.add('active')}
+}
+function glow(){
+  const g=document.createElement('div');
+  g.className='glow';
+  g.style.left=Math.random()*100+'vw';
+  document.body.appendChild(g);
+  setTimeout(()=>g.remove(),12000);
+}
+setInterval(glow,450);
+</script>
+
+</body>
+</html>
